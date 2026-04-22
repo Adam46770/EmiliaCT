@@ -1,0 +1,348 @@
+:root {
+  --color-accent: #1a73e8;
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-muted: #666666;
+  --color-border: #e0e0e0;
+  --color-surface: #f8f9fa;
+  --color-disabled: #cccccc;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --radius: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Views ── */
+
+.view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  min-height: 100vh;
+}
+
+.view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) 0;
+  gap: var(--space-sm);
+}
+
+.app-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.settings-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+}
+
+/* ── Icon button ── */
+
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.btn-icon:active {
+  background: var(--color-border);
+}
+
+/* ── Role tiles ── */
+
+.role-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.role-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.role-name {
+  font-size: 1rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.role-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-count {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font-size: 1.5rem;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+
+.btn-count:active {
+  background: var(--color-border);
+}
+
+.role-count {
+  font-size: 1.25rem;
+  font-weight: 700;
+  min-width: 2ch;
+  text-align: center;
+}
+
+/* ── Stats preview (setup view) ── */
+
+.stats-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg) 0 var(--space-md);
+  font-size: 1rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+/* ── Start button (sticky) ── */
+
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-md) 0;
+  background: var(--color-bg);
+  margin-top: auto;
+}
+
+.btn-start {
+  width: 100%;
+  min-height: 56px;
+  background: var(--color-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.btn-start:active {
+  background: #1557b0;
+}
+
+.btn-start:disabled {
+  background: var(--color-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Active meeting view ── */
+
+#view-active {
+  align-items: center;
+  padding: var(--space-lg) 0;
+  gap: var(--space-md);
+}
+
+.active-cost-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+}
+
+.display-cost {
+  display: block;
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.display-time {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.display-stats {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.active-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  padding-bottom: var(--space-lg);
+}
+
+.btn-pause,
+.btn-reset {
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+}
+
+.btn-pause {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-pause:active {
+  background: #1557b0;
+}
+
+.btn-reset {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-reset:active {
+  background: var(--color-border);
+}
+
+/* ── Settings view ── */
+
+.settings-roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0 var(--space-md);
+}
+
+.settings-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.settings-input {
+  height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 var(--space-sm);
+  font-size: 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  width: 100%;
+}
+
+.settings-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.settings-name {
+  flex: 2;
+}
+
+.settings-rate {
+  flex: 1;
+}
+
+.settings-currency {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+}
+
+.settings-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.currency-select {
+  height: 48px;
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 var(--space-sm);
+  font-size: 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ── Focus styles ── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Desktop ── */
+
+@media (min-width: 640px) {
+  .active-controls {
+    flex-direction: row;
+  }
+}

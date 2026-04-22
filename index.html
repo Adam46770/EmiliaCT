@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a73e8">
+  <link rel="apple-touch-icon" href="">
+  <title>Meeting Cost</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <section id="view-setup" class="view">
+      <header class="view-header">
+        <h1 class="app-title">Meeting Cost</h1>
+        <button class="btn-icon" id="btn-settings" aria-label="Settings">&#9881;</button>
+      </header>
+      <div id="role-tiles" class="role-tiles"></div>
+      <div class="stats-preview">
+        <span id="setup-total-count">0 participants</span>
+        <span id="setup-total-rate">0,00 PLN/h</span>
+      </div>
+      <div class="sticky-footer">
+        <button id="btn-start" class="btn-start" disabled>START</button>
+      </div>
+    </section>
+
+    <section id="view-active" class="view hidden">
+      <div class="active-cost-wrapper">
+        <output id="display-cost" class="display-cost" aria-live="polite">0,00 PLN</output>
+        <div id="display-time" class="display-time">00:00</div>
+        <div id="display-stats" class="display-stats">0 participants &middot; 0 PLN/h</div>
+      </div>
+      <div class="active-controls">
+        <button id="btn-pause" class="btn-pause">PAUSE</button>
+        <button id="btn-reset" class="btn-reset" aria-label="Reset meeting">RESET</button>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <header class="view-header">
+        <button class="btn-icon" id="btn-back" aria-label="Back to setup">&#8592;</button>
+        <h2 class="settings-title">Settings</h2>
+      </header>
+      <div id="settings-roles" class="settings-roles"></div>
+      <div class="settings-currency">
+        <label for="currency-select" class="settings-label">Currency</label>
+        <select id="currency-select" class="currency-select" aria-label="Select currency">
+          <option value="PLN">PLN</option>
+          <option value="EUR">EUR</option>
+          <option value="USD">USD</option>
+        </select>
+      </div>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
